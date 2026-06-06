@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rayyona Mirzarasuleva</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#ffb6c1,#ffd6e7,#f8c8ff,#d6e4ff);
+    background-size:400% 400%;
+    animation:bgMove 14s ease infinite;
+    font-family:'Poppins',sans-serif;
+    position:relative;
+    color:#fff;
+}
+
+body::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at top left, rgba(255,255,255,0.30), transparent 22%),
+                radial-gradient(circle at bottom right, rgba(255,255,255,0.20), transparent 24%);
+    pointer-events:none;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    position:relative;
+    z-index:1;
+    max-width:520px;
+    width:90%;
+    padding:36px 30px;
+    border-radius:40px;
+    background:rgba(255,255,255,0.24);
+    border:1px solid rgba(255,255,255,0.45);
+    backdrop-filter:blur(20px);
+    box-shadow:0 36px 140px rgba(95,24,111,0.28);
+    text-align:center;
+    overflow:hidden;
+    animation:containerPop 1.3s ease forwards;
+}
+
+@keyframes containerPop{
+    from{opacity:0; transform:scale(0.92) translateY(20px);}
+    to{opacity:1; transform:scale(1) translateY(0);}
+}
+
+.name{
+    font-family:'Playfair Display',serif;
+    font-size:3.4rem;
+    line-height:1.05;
+    letter-spacing:0.08em;
+    background:linear-gradient(120deg,#ffffff,#ffd2f0,#ffe8ad,#ffffff);
+    background-size:300% 300%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:#fff;
+    text-shadow:0 0 30px rgba(255,255,255,0.85),
+                0 3px 15px rgba(0,0,0,0.18);
+    opacity:0;
+    transform:translateY(30px);
+    animation:fadeUp 1.4s forwards;
+    animation-delay:0.3s;
+}
+
+.surname{
+    margin-top:12px;
+    font-size:1.3rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#ffffff;
+    text-shadow:0 0 12px rgba(0,0,0,0.25);
+    opacity:0;
+    transform:translateY(20px);
+    animation:slideIn 1.2s forwards 0.9s;
+}
+
+.line{
+    width:140px;
+    height:4px;
+    margin:24px auto;
+    border-radius:999px;
+    background:linear-gradient(90deg, rgba(255,255,255,0.92), rgba(255,255,255,0.45));
+    animation:pulseLine 2.2s ease-in-out infinite;
+}
+
+.text{
+    color:#ffffff;
+    text-shadow:0 1px 12px rgba(0,0,0,0.28);
+    font-size:1.04rem;
+    line-height:1.9;
+    margin-top:18px;
+    opacity:0;
+    animation:fadeIn 1.4s forwards 1.4s;
+}
+
+.heart{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:100px;
+    height:100px;
+    margin:30px auto 0;
+    font-size:2.5rem;
+    border-radius:50%;
+    background:rgba(255,255,255,0.18);
+    box-shadow:0 18px 50px rgba(255, 101, 185, 0.22);
+    color:#ff80bf;
+    animation:heartBeat 1.5s ease-in-out infinite;
+    opacity:0;
+    animation-delay:1.9s;
+    animation-fill-mode:forwards;
+}
+
+.floating,
+.bubble{
+    position:absolute;
+    pointer-events:none;
+    opacity:0.75;
+}
+
+.floating{
+    font-size:22px;
+    filter:drop-shadow(0 0 20px rgba(255,255,255,0.8));
+    animation:float var(--duration,12s) linear infinite;
+}
+
+.bubble{
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.22);
+    border:1px solid rgba(255,255,255,0.45);
+    box-shadow:0 0 40px rgba(255,255,255,0.20);
+}
+
+.bubble:nth-child(1){left:7%; bottom:8%; animation:bubbleUp 14s linear infinite 0s;}
+.bubble:nth-child(2){left:18%; bottom:18%; animation:bubbleUp 12s linear infinite 2s; width:18px; height:18px;}
+.bubble:nth-child(3){left:40%; bottom:10%; animation:bubbleUp 16s linear infinite 1.5s; width:22px; height:22px;}
+.bubble:nth-child(4){left:72%; bottom:14%; animation:bubbleUp 11s linear infinite 0.4s; width:30px; height:30px;}
+.bubble:nth-child(5){left:88%; bottom:22%; animation:bubbleUp 13s linear infinite 3s; width:20px; height:20px;}
+
+@keyframes fadeUp{
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes slideIn{
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeIn{
+    to{opacity:1;}
+}
+
+@keyframes pulseLine{
+    0%,100%{transform:scaleX(1); opacity:0.9;}
+    50%{transform:scaleX(1.2); opacity:1;}
+}
+
+@keyframes heartBeat{
+    0%,100%{transform:scale(1);}
+    25%{transform:scale(1.08);}
+    50%{transform:scale(1.14);}
+    75%{transform:scale(1.08);}
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh) rotate(0deg);}
+    100%{transform:translateY(-80px) rotate(360deg);}
+}
+
+@keyframes bubbleUp{
+    0%{transform:translateY(0) scale(0.9); opacity:0.7;}
+    50%{transform:translateY(-40vh) scale(1.05); opacity:0.9;}
+    100%{transform:translateY(-90vh) scale(0.9); opacity:0.6;}
+}
+
+@media(max-width:600px){
+    body{padding:24px;}
+    .container{padding:28px 22px; border-radius:32px;}
+    .name{font-size:2.5rem;}
+    .surname{font-size:1rem; letter-spacing:0.12em;}
+    .line{width:110px;}
+    .text{font-size:0.95rem; margin-top:16px;}
+    .heart{width:88px; height:88px; font-size:2rem; margin-top:24px;}
+    .floating{font-size:18px;}
+    .bubble{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="floating" style="left:10%;animation-duration:12s;">❤</div>
+<div class="floating" style="left:25%;animation-duration:9s;">✦</div>
+<div class="floating" style="left:45%;animation-duration:15s;">❤</div>
+<div class="floating" style="left:65%;animation-duration:11s;">✦</div>
+<div class="floating" style="left:85%;animation-duration:14s;">❤</div>
+
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+
+<div class="container">
+    <h1 class="name">Rayyona</h1>
+    <h2 class="surname">Mirzarasuleva</h2>
+
+    <div class="line"></div>
+
+    <p class="text">
+        Улыбка, которая делает день ярче.<br>
+        Красота, которая не требует слов.<br>
+        И человек, которого невозможно забыть.
+    </p>
+
+    <div class="heart">❤</div>
+</div>
+
+</body>
+</html>
